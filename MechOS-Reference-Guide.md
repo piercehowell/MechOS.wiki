@@ -58,3 +58,18 @@ Create a subscriber and connect it to mechoscore pub/sub handler to
         Returns:
             N/A
 ```
+> spinOnce(self, specific_subscriber = None, timeout=0.001)
+```
+Attempt to retrieve a message from each subscriber and pass message to
+        respective callback. Currently this is a single thread.
+
+        Parameters:
+            specific_subscriber: If none, then spinOnce will listen for all
+                                subsriber messages. Else, pass a subsriber object
+                                to only look for message to that subscriber.
+            timeout: Time to wait for polling messages before continuing. T
+        Returns:
+            N/A
+```
+## Class _Publisher
+This publisher class is a nested class within mechos.Node(). _Publisher objects should only be created using the node object `create_publisher()` function.
