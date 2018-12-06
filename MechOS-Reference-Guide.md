@@ -98,14 +98,16 @@ You should not create _Publisher objects directly. Please create publishers thro
 
 > publish(self, message)
 ```
-    Publish message to topic. Message + topic are sent to mechoscore
-    to be routed to subscribers.
+            Publish message to topic. Message + topic are sent to mechoscore
+            to be routed to subscribers.
 
-    Parameters:
-        message: A string of ASCII bytes
+            Parameters:
+                message: A stream of utf-8 bytes (must be type bytes)
 
-    Returns:
-        N/A
+            Returns:
+                True: Successful publish of message data
+                False: If the type of message is not of type bytes, a type TypeError
+                        is raised and a value of false is returned.
 ```
 
 ## Class _Subscriber
